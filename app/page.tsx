@@ -15,7 +15,7 @@ export default function Home() {
         <nav className="extLinks" aria-label="Contact and profiles">
           <a href="mailto:mholandez@uwaterloo.ca">Email</a>
           <a
-            href="https://github.com/matthewholandez"
+            href="https://github.com/mholandez"
             target="_blank"
             rel="noopener noreferrer"
           >

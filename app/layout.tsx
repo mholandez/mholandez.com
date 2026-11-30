@@ -66,7 +66,7 @@ const personJsonLd = {
   url: "https://mholandez.com",
   email: "mailto:mholandez@uwaterloo.ca",
   sameAs: [
-    "https://github.com/matthewholandez",
+    "https://github.com/mholandez",
     "https://linkedin.com/in/mholandez",
   ],
 };
