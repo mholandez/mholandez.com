@@ -1,24 +1,19 @@
 # mholandez.com
 
-Personal site for Matthew Holandez — Next.js 16 (App Router), plain CSS, MDX.
+Matthew's personal website
+
+To preview:
 
 ```bash
-pnpm install
-pnpm dev      # http://localhost:3000
-pnpm build
-pnpm lint
+python3 -m http.server -d public 3000
+# http://localhost:3000
 ```
 
-| Route | Source |
-| --- | --- |
-| `/` | `content/about.md` |
+Served with GitHub pages: see `.github/workflows/pages.yml`
 
-`content/about.md` is the only content Markdown file. `@next/mdx` compiles it,
-and `mdx-components.tsx` maps Markdown elements to React components. Contact
-links live in `app/page.tsx`.
+## Acknowledgements
 
-Design system: `DESIGN.md`.
+[TBMFW](https://thebestmotherfucking.website/)
+([source and license](https://github.com/denysvitali/thebestmotherfuckingwebsite))
 
-## Typography
-
-Set in [Libron](https://github.com/nicoverbruggen/libron) by Nico Verbruggen, a modified version of [Readerly](https://github.com/nicoverbruggen/readerly), based on [Newsreader](https://github.com/productiontype/Newsreader) by The Newsreader Project Authors. Licensed under the SIL Open Font License 1.1 (`app/fonts/LIBRON-LICENSE.txt`).
+[Open Sans font](https://github.com/googlefonts/opensans), latin subset from [Fontsource](https://fontsource.org/fonts/open-sans) - license at `public/fonts/OPEN-SANS-LICENSE.txt`
