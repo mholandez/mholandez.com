@@ -1,7 +1,7 @@
 /*
  * Styled after thebestmotherfucking.website (WTFPL): one readable column,
- * Open Sans, slightly-less-than-black text, real link colors, system dark
- * mode, and reader switches for more contrast and an inverted scheme.
+ * Open Sans, slightly-less-than-black text, real link colors, and dark mode
+ * that follows the system.
  */
 
 @font-face {
@@ -44,46 +44,10 @@
   --visited: #941352;
   --muted: #666666;
   --rule: #e0e0e0;
-  --toggle-contrast-fg: #000000;
-  --toggle-contrast-bg: #f0f0f0;
-  --toggle-invert-fg: #ffffff;
-  --toggle-invert-bg: #000000;
-}
-
-:root[data-contrast] {
-  --text: #050505;
-  --link: #0033ff;
-  --visited: #7d013e;
-  --muted: #262626;
-}
-
-/*
- * Dark scheme: follows the system, and "inverted" flips it. The two blocks
- * below are the same values under opposite conditions — keep them in sync.
- */
-@media (prefers-color-scheme: light) {
-  :root[data-inverted] {
-    color-scheme: dark;
-    --bg: #000000;
-    --text: #d9d9d9;
-    --link: #00a2e7;
-    --visited: #ca1a70;
-    --muted: #b8b8b8;
-    --rule: #333333;
-    --toggle-contrast-fg: #ffffff;
-    --toggle-contrast-bg: #000000;
-  }
-
-  :root[data-inverted][data-contrast] {
-    --text: #ffffff;
-    --link: #44c7ff;
-    --visited: #e9579e;
-    --muted: #e5e5e5;
-  }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-inverted]) {
+  :root {
     color-scheme: dark;
     --bg: #000000;
     --text: #d9d9d9;
@@ -91,15 +55,6 @@
     --visited: #ca1a70;
     --muted: #b8b8b8;
     --rule: #333333;
-    --toggle-contrast-fg: #ffffff;
-    --toggle-contrast-bg: #000000;
-  }
-
-  :root:not([data-inverted])[data-contrast] {
-    --text: #ffffff;
-    --link: #44c7ff;
-    --visited: #e9579e;
-    --muted: #e5e5e5;
   }
 }
 
@@ -159,45 +114,9 @@ main li > i:last-child {
   color: var(--muted);
 }
 
-/* The toggles and the player need JS; hide them when it's off. */
-html:not(.js) .displayToggles,
+/* The player needs JS; hide it when that's off. */
 html:not(.js) .nowPlaying {
   display: none;
-}
-
-/* "Add more contrast" / "Inverted mode" — small underlined chips, top right. */
-.displayToggle {
-  position: fixed;
-  right: 10px;
-  display: inline-block;
-  padding: 2px 5px;
-  border: 0;
-  border-radius: 2px;
-  font: inherit;
-  font-size: 0.8em;
-  line-height: 1.4;
-  text-decoration: underline;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.displayToggle--contrast {
-  top: 10px;
-  color: var(--toggle-contrast-fg);
-  background-color: var(--toggle-contrast-bg);
-}
-
-.displayToggle--invert {
-  top: 34px;
-  color: var(--toggle-invert-fg);
-  background-color: var(--toggle-invert-bg);
-}
-
-@media screen and (max-width: 1080px) {
-  .displayToggle {
-    position: absolute;
-  }
 }
 
 /* Corner mini player — inherits Open Sans, hairline in --rule. */

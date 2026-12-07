@@ -1,35 +1,5 @@
 // Everything here is optional: the page reads fine with JS off.
 
-// "Add more contrast" / "Inverted mode". The inline script in <head> applies
-// saved state before paint; these buttons flip it and keep the labels honest.
-(() => {
-  const root = document.documentElement;
-
-  const toggle = (id, attr, labels) => {
-    const button = document.getElementById(id);
-    if (!button) return;
-
-    const render = () => {
-      button.textContent = labels[root.hasAttribute(attr) ? 1 : 0];
-    };
-
-    button.addEventListener("click", () => {
-      const on = root.toggleAttribute(attr);
-      try {
-        localStorage.setItem(id, String(on));
-      } catch {
-        // Storage blocked (private mode, etc.) — still works for this visit.
-      }
-      render();
-    });
-
-    render();
-  };
-
-  toggle("contrast", "data-contrast", ["Add more contrast", "Remove additional contrast"]);
-  toggle("inverted", "data-inverted", ["Inverted mode", "Normal mode"]);
-})();
-
 // Now playing: Butterflies by Hearts2Hearts, streamed from a hidden YouTube
 // player. Starts muted (autoplay policy); clicking the card unmutes it and
 // pops the speech bubble.
