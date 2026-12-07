@@ -1,24 +1,36 @@
 # mholandez.com
 
-Personal site for Matthew Holandez — Next.js 16 (App Router), plain CSS, MDX.
+Personal site for Matthew Holandez: one static HTML page, a stylesheet, and a
+little JavaScript. There's no framework, no build step, and no dependencies.
 
-```bash
-pnpm install
-pnpm dev      # http://localhost:3000
-pnpm build
-pnpm lint
+```
+public/
+  index.html    the whole site (copy + markup)
+  main.css      styles
+  main.js       contrast/inverted toggles + now-playing player
+  404.html      not-found page
+  fonts/        Open Sans (WOFF2) + license
+  ...           favicons, manifest, og.png, robots.txt, sitemap.xml, cover art
 ```
 
-| Route | Source |
-| --- | --- |
-| `/` | `content/about.md` |
+To preview it locally, serve `public/`:
 
-`content/about.md` is the only content Markdown file. `@next/mdx` compiles it,
-and `mdx-components.tsx` maps Markdown elements to React components. Contact
-links live in `app/page.tsx`.
+```bash
+python3 -m http.server -d public 3000   # http://localhost:3000
+```
 
-Design system: `DESIGN.md`.
+Every push to `main` deploys `public/` to GitHub Pages through
+`.github/workflows/pages.yml`.
+
+The design system is documented in `DESIGN.md`, and a screenshot is at `docs/screenshots/homepage.png`.
+
+## Design
+
+The design follows [thebestmotherfucking.website](https://thebestmotherfucking.website/)
+([source](https://github.com/denysvitali/thebestmotherfuckingwebsite), WTFPL).
+That means one Open Sans column, `#454545` text, real link colors, system dark
+mode, and "Add more contrast" / "Inverted mode" switches.
 
 ## Typography
 
-Set in [Libron](https://github.com/nicoverbruggen/libron) by Nico Verbruggen, a modified version of [Readerly](https://github.com/nicoverbruggen/readerly), based on [Newsreader](https://github.com/productiontype/Newsreader) by The Newsreader Project Authors. Licensed under the SIL Open Font License 1.1 (`app/fonts/LIBRON-LICENSE.txt`).
+The site is set in [Open Sans](https://github.com/googlefonts/opensans) by The Open Sans Project Authors, using the latin subset from [Fontsource](https://fontsource.org/fonts/open-sans). Open Sans is licensed under the SIL Open Font License 1.1 (`public/fonts/OPEN-SANS-LICENSE.txt`).

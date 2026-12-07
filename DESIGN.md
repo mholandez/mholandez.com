@@ -1,96 +1,139 @@
 # Design System
 
-**mholandez.com** is a quiet, light-only personal calling card. A narrow text
-column and generous empty space carry the design. It borrows the restraint of
-simple personal sites. All colors are neutral; there is no green or decorative
-background wash.
+**mholandez.com** is a one-page, casual CV styled after
+[thebestmotherfucking.website](https://thebestmotherfucking.website/)
+([source](https://github.com/denysvitali/thebestmotherfuckingwebsite), WTFPL).
+It uses mostly browser defaults with a few fixes: one readable column, a friendly
+sans serif, text slightly lighter than black, real link colors, and reader
+controls for contrast and light/dark. There are no cards, hero, gradients,
+shadows or decorative animation. A screenshot is at `docs/screenshots/homepage.png`.
 
 ## Stack and content
 
-- Next.js 16 App Router, React 19, and hand-written CSS in `app/globals.css`.
-- Libron is loaded from `app/fonts/` with `next/font/local`. The font is available
-  under the SIL Open Font License (see `app/fonts/LIBRON-LICENSE.txt`).
-- Homepage copy lives in `content/about.md` and is rendered through MDX. Keep it
-  short and use plain prose. The homepage's contact links are in `app/page.tsx`.
-- `/` is the only content route. `content/about.md` is the only authored content
-  Markdown file. `mdx-components.tsx` preserves Markdown formatting and link handling.
+- Plain static files in `public/`, with no framework, build step, package manager
+  or dependencies. GitHub Pages serves the folder as-is
+  (`.github/workflows/pages.yml`).
+  - `index.html` holds all markup and copy.
+  - `main.css` holds all styles.
+  - `main.js` holds the display toggles and the now-playing player.
+- Open Sans (latin subset, from Fontsource) is self-hosted as WOFF2 in
+  `public/fonts/`, declared with `@font-face` in `main.css`, and licensed
+  under the SIL Open Font License (`public/fonts/OPEN-SANS-LICENSE.txt`). The
+  fallback stack is `Arial, sans-serif`.
+- `/` is the only page. `404.html` is a bare "Nothing here" page that uses the
+  same stylesheet.
 
 ## Color
 
-The `:root` tokens in `app/globals.css` are the single palette. The site uses
-`color-scheme: light` and a solid background.
+Tokens are custom properties on `:root` in `main.css`. There are four palettes:
+light and dark, each at normal or high contrast. The values come from the
+reference site.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--paper` | `#fafafa` | Background, manifest, browser theme, Open Graph |
-| `--ink` | `#171717` | Primary text and focus rings |
-| `--muted` | `#666666` | Secondary text and quiet links |
-| `--mark` | `#ebebeb` | Markdown links and bold emphasis |
-| `--mark-hover` | `#dedede` | Markdown emphasis on hover |
+| Token | Light | Light + contrast | Dark | Dark + contrast | Use |
+| --- | --- | --- | --- | --- | --- |
+| `--bg` | `#ffffff` | — | `#000000` | — | Page background, player/bubble fill |
+| `--text` | `#454545` | `#050505` | `#d9d9d9` | `#ffffff` | Body text, headings, focus rings |
+| `--link` | `#0077aa` | `#0033ff` | `#00a2e7` | `#44c7ff` | Links |
+| `--visited` | `#941352` | `#7d013e` | `#ca1a70` | `#e9579e` | Visited links |
+| `--muted` | `#666666` | `#262626` | `#b8b8b8` | `#e5e5e5` | Tagline, entry dates, player artist + EQ bars |
+| `--rule` | `#e0e0e0` | — | `#333333` | — | Section-heading underlines, player and bubble borders |
 
-Keep new colors neutral. Do not add accent colors, gradients, cards, or shadows.
+(— means the value is unchanged from the column to its left.) The toggle chips
+use their own `--toggle-*` tokens. In light mode, "Add more contrast" is black
+on `#f0f0f0` and "Inverted mode" is white on black. In dark mode, both are
+white on black.
+
+### Scheme selection
+
+- The dark palette follows `prefers-color-scheme: dark`.
+- `html[data-inverted]` flips the scheme, giving dark on a light system and light on a dark one.
+  `html[data-contrast]` switches whichever scheme is showing to its high-contrast palette.
+- The dark values appear twice in `main.css`, once for each media condition.
+  Keep both blocks in sync.
 
 ## Typography and layout
 
-- Libron (a serif typeface based on Newsreader and Readerly), 16px, line-height `1.7`,
-  letter-spacing `-0.005em`. Hierarchy comes from spacing and text value rather than
-  bold or display type.
-- The centered `.shell` is `38rem` wide above `960px` and full width below. It adds `2rem` of side
-  padding, leaving a `34rem` content measure. Desktop top padding is `6.5rem`;
-  at `720px` and below it becomes `2.25rem` with `1.35rem` side padding.
-- The homepage starts with the handwritten `Matthew` signature at 32px tall,
-  in the H1 position. If the image cannot load, it becomes plain `Matthew`
-  text. The heading's accessible name is `Matthew Holandez`.
-- Two short paragraphs begin `2.5rem` below the heading, separated by
-  `1.9rem`, then a compact row of Email, GitHub, and LinkedIn links.
-- No full-name text heading, hero, project cards, primary navigation, or
-  inline links appear on the homepage.
+- Open Sans at 16px, line-height `1.4`, with `hyphens: auto`. Headings use the browser's
+  default sizes except for `h2` (below). Bold is `<b>` and italic is `<i>`, as on the reference site.
+- The `body` is the column: `max-width: 800px`, `margin: 2em auto`, and
+  `padding: 1em`. Extra bottom padding (`6em`) keeps text clear of the corner
+  player.
+- The homepage reads like a casual CV:
+  - The `h1` shows the full name.
+  - The tagline (`h1 + p`) is pulled up by `-1em` and set in `--muted`, like the
+    reference's `p.st` subtitle.
+  - `h2` section headings are 1.2em with a 1px `--rule` underline.
+  - Entry lists (`main ul`) have no bullets and no indent, with `0.4em` between
+    items. Each entry is `<b>Name</b> — detail`.
+  - If an entry ends with an `<i>` (e.g. *now* or *before that*), that text
+    floats right in `--muted`, like a date column.
+  - Project names link to their repo or site.
+  - The last section, "Say hi", is one line of contact links (Email ·
+    GitHub · LinkedIn) separated by `aria-hidden` middots.
 
-## Quiet asides (Hearts2Hearts)
+## Components
 
-- `NowPlaying` is a fixed bottom-left mini player (Omarchy layout, Libron type):
-  album art with mute overlay, title, artist, and a four-bar EQ that animates
-  while unmuted. Clicking the art or the title/artist toggles mute and opens a
-  speech bubble that rises from the card (K-pop / Hearts2Hearts aside). Playback
-  starts muted for autoplay policy, then unmutes at low volume (~22). Dismiss
-  the bubble with outside click or Escape — no modal backdrop. Cover:
-  `public/covers/the-chase.jpg`. Audio streams from a visually hidden YouTube
-  IFrame API player (`rvduT4ZasWI`); no local audio file and no visible embed.
-  Hairline uses `--mark-hover`; keep it monochrome.
+### Display toggles
 
-## Markdown rendering
+- Two small underlined `<button>`s, 0.8em, with `2px 5px` padding and a 2px radius.
+  "Add more contrast" sits at `top: 10px` and "Inverted mode" at `top: 34px`,
+  both `right: 10px`. They're `position: fixed`, switching to `absolute` below `1080px`
+  so they scroll away.
+- Labels flip to "Remove additional contrast" and "Normal mode" when on.
+- State lives in boolean attributes on `<html>` and in `localStorage`, under the
+  keys `contrast` and `inverted` with `"true"`/`"false"` values, the same as the reference site.
+- A small inline script in `<head>` restores both attributes and adds the `js`
+  class before first paint. `main.js` wires the buttons up.
 
-- `@next/mdx` compiles `content/about.md` through the `.md` extension configured
-  in `next.config.ts`. Keep the required root `mdx-components.tsx` and `mdx.d.ts`.
-- Paragraphs render inside `.prose`. The renderer supports headings, lists,
-  emphasis, quotes, rules, and code through native HTML elements.
-- Markdown links and bold text use neutral gray `.mark` backgrounds. HTTP links
-  use `ExternalLink` with a small arrow suffix and open in a new tab. Internal
-  paths and anchors use Next.js `Link`. Email links remain ordinary anchors.
-- Homepage contact links are plain text without arrows or chips.
+### Now playing
 
-## Interaction and accessibility
+- Fixed bottom-left mini player with:
+  - album art with a mute overlay,
+  - the title and artist,
+  - a four-bar EQ that animates while unmuted.
+- Clicking the art or the text toggles mute and opens a speech bubble
+  ("Yes, I'm a K-pop fan.") that rises from the card. Click outside it or press
+  Escape to close it.
+- Playback starts muted because of browser autoplay rules, then unmutes at
+  volume 22. Audio streams from a hidden YouTube IFrame API player
+  (`rvduT4ZasWI`), loaded by `main.js`. The cover is `public/covers/the-chase.jpg`.
+- It inherits Open Sans and uses `--bg`, `--text`, `--muted`, and `--rule`, so it
+  follows every scheme and contrast mode.
 
-- Links shift from `--muted` to `--ink` on hover. Markdown marks deepen on hover.
-- All links and buttons retain a visible `2px solid var(--ink)` focus outline
-  with `3px` offset. Use semantic headings, links, main content, and nav labels.
-- The main column rises and fades in on load (`0.55s`).
-  `prefers-reduced-motion: reduce` disables this animation and link transitions.
-- External HTTP links open in a new tab with `rel="noopener noreferrer"`.
+### Without JavaScript
+
+The toggles and the player need JS, so `html:not(.js)` hides them. The page
+still follows the system light/dark scheme.
+
+## Interaction, motion and accessibility
+
+- Links keep the browser underline, show visited colors, open in the same tab,
+  and have no hover effects.
+- Links and buttons get a visible `2px solid var(--text)` focus outline with a
+  `3px` offset.
+- Nothing animates on page load. The only motion is the player's bubble rise
+  and EQ bars, and `prefers-reduced-motion: reduce` turns both off.
 
 ## Assets and metadata
 
-- Existing favicons and app icons are monochrome and remain in `public/`.
-- The web manifest, viewport theme color, and generated Open Graph image use
-  `#fafafa`. Open Graph text uses `--ink` and `--muted` values.
-- `public/signature.png` is the monochrome handwritten heading. The client
-  `SignatureHeading` component swaps in text on image failure.
-- The sitemap lists only `/`.
+- Favicons and app icons in `public/` are monochrome.
+- `<meta name="theme-color">` is `#ffffff` in light mode and `#000000` in dark mode. The web
+  manifest uses `#ffffff`.
+- `public/og.png` (1200×630) is a static image: white background, the name in
+  Open Sans Bold `#454545`, and "Systems Design Engineering @ UWaterloo" with
+  "UWaterloo" underlined in `#0077aa`. Re-export it by hand if the name or
+  subtitle changes.
+- Open Graph, Twitter card, canonical and Person JSON-LD tags are hand-written
+  in `index.html`'s `<head>`. `robots.txt` and `sitemap.xml` are static files; the sitemap lists only `/`.
 
 ## Editing rules
 
-1. Keep homepage copy in `content/about.md` to a few plain paragraphs.
-2. Keep the homepage's link row small and purposeful.
-3. Use the existing tokens and Libron for all visible routes.
-4. Update this file whenever color, type, layout, component, motion, or brand
+1. Keep the CV in `index.html` short and casual: a tagline, then `h2` sections
+   of one-line `<li><b>Name</b> — detail <i>when</i></li>` entries.
+2. Prefer browser defaults over new styles; add CSS only to fix something.
+3. Use only the existing tokens and Open Sans. Every new color needs a value in
+   all four palettes.
+4. No build step, framework or package manager. If something needs one,
+   reconsider it.
+5. Update this file whenever color, type, layout, components, motion, or brand
    assets change.
