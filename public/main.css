@@ -133,15 +133,9 @@ button:focus-visible {
 }
 
 /*
- * CV layout: tagline tucked under the name (the reference's p.st), section
- * headings with a hairline, and bullet-free entry lists whose trailing <i>
- * ("now", "before that") floats right like a date column.
+ * CV layout: section headings with a hairline, and bullet-free entry lists
+ * whose trailing <i> (the dates) floats right like a date column.
  */
-h1 + p {
-  margin-top: -1em;
-  color: var(--muted);
-}
-
 h2 {
   font-size: 1.2em;
   margin: 1.8em 0 0.6em;
@@ -163,10 +157,6 @@ main li > i:last-child {
   float: right;
   margin-left: 1em;
   color: var(--muted);
-}
-
-.contactLinks span {
-  margin: 0 0.4em;
 }
 
 /* The toggles and the player need JS; hide them when it's off. */

@@ -35,7 +35,7 @@ reference site.
 | `--text` | `#454545` | `#050505` | `#d9d9d9` | `#ffffff` | Body text, headings, focus rings |
 | `--link` | `#0077aa` | `#0033ff` | `#00a2e7` | `#44c7ff` | Links |
 | `--visited` | `#941352` | `#7d013e` | `#ca1a70` | `#e9579e` | Visited links |
-| `--muted` | `#666666` | `#262626` | `#b8b8b8` | `#e5e5e5` | Tagline, entry dates, player artist + EQ bars |
+| `--muted` | `#666666` | `#262626` | `#b8b8b8` | `#e5e5e5` | Entry dates, player artist + EQ bars |
 | `--rule` | `#e0e0e0` | — | `#333333` | — | Section-heading underlines, player and bubble borders |
 
 (— means the value is unchanged from the column to its left.) The toggle chips
@@ -59,17 +59,18 @@ white on black.
   `padding: 1em`. Extra bottom padding (`6em`) keeps text clear of the corner
   player.
 - The homepage reads like a casual CV:
-  - The `h1` shows the full name.
-  - The tagline (`h1 + p`) is pulled up by `-1em` and set in `--muted`, like the
-    reference's `p.st` subtitle.
+  - The `h1` holds the full name, with no tagline under it.
+  - The sections are School, Work, Projects and Contact, in that order.
   - `h2` section headings are 1.2em with a 1px `--rule` underline.
   - Entry lists (`main ul`) have no bullets and no indent, with `0.4em` between
-    items. Each entry is `<b>Name</b> — detail`.
-  - If an entry ends with an `<i>` (e.g. *now* or *before that*), that text
-    floats right in `--muted`, like a date column.
-  - Project names link to their repo or site.
-  - The last section, "Say hi", is one line of contact links (Email ·
-    GitHub · LinkedIn) separated by `aria-hidden` middots.
+    items.
+  - School and Work entries are plain text written `Place, role` (not bold),
+    followed by an `<i>` with dates as `MM/YYYY - MM/YYYY` (or `- Present`).
+    That trailing `<i>` floats right in `--muted` like a date column.
+  - Projects opens with a line linking to the GitHub profile. Each project
+    after it is `<b><a>Name</a></b> — description`.
+  - Contact is a `<nav>` holding a bullet-free list of the spelled-out email address and
+    the LinkedIn URL.
 
 ## Components
 
@@ -107,8 +108,9 @@ still follows the system light/dark scheme.
 
 ## Interaction, motion and accessibility
 
-- Links keep the browser underline, show visited colors, open in the same tab,
-  and have no hover effects.
+- Links keep the browser underline, show visited colors, and have no hover
+  effects. Profile links (GitHub, LinkedIn) open in a new tab; others open in
+  the same tab.
 - Links and buttons get a visible `2px solid var(--text)` focus outline with a
   `3px` offset.
 - Nothing animates on page load. The only motion is the player's bubble rise
@@ -128,8 +130,8 @@ still follows the system light/dark scheme.
 
 ## Editing rules
 
-1. Keep the CV in `index.html` short and casual: a tagline, then `h2` sections
-   of one-line `<li><b>Name</b> — detail <i>when</i></li>` entries.
+1. Keep the CV in `index.html` short and casual: `h2` sections of one-line
+   `<li>Place, role <i>MM/YYYY - MM/YYYY</i></li>` entries.
 2. Prefer browser defaults over new styles; add CSS only to fix something.
 3. Use only the existing tokens and Open Sans. Every new color needs a value in
    all four palettes.
