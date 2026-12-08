@@ -70,7 +70,9 @@ body {
   max-width: 800px;
   padding: 1em 1em 6em;
   line-height: 1.4;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 a {
@@ -89,7 +91,9 @@ button:focus-visible {
 
 /*
  * CV layout: section headings with a hairline, and bullet-free entry lists
- * whose trailing <i> (the dates) floats right like a date column.
+ * whose trailing <i> (the dates) sits right like a date column. On narrow
+ * screens, where entry and date don't fit on one line, the date wraps onto
+ * its own line under the entry instead.
  */
 h2 {
   font-size: 1.2em;
@@ -108,10 +112,22 @@ main li + li {
   margin-top: 0.4em;
 }
 
+main li:has(> i:last-child) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1em;
+}
+
 main li > i:last-child {
-  float: right;
-  margin-left: 1em;
+  white-space: nowrap;
   color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  body {
+    margin-top: 0;
+  }
 }
 
 /* The player needs JS; hide it when that's off. */
