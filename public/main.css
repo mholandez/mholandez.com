@@ -41,7 +41,6 @@
   --bg: #ffffff;
   --text: #454545;
   --link: #0077aa;
-  --visited: #941352;
   --muted: #666666;
   --rule: #e0e0e0;
 }
@@ -49,12 +48,11 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #000000;
+    --bg: #1c1c1e;
     --text: #d9d9d9;
     --link: #00a2e7;
-    --visited: #ca1a70;
     --muted: #b8b8b8;
-    --rule: #333333;
+    --rule: #3a3a3c;
   }
 }
 
@@ -77,10 +75,6 @@ body {
 
 a {
   color: var(--link);
-}
-
-a:visited {
-  color: var(--visited);
 }
 
 a:focus-visible,
